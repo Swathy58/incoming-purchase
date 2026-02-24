@@ -1,0 +1,40 @@
+{
+  "info": {
+    "name": "PO Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Customers",
+      "item": [
+        { "name": "List Customers", "request": { "method": "GET", "url": "{{baseUrl}}/customers" } },
+        { "name": "Create Customer", "request": { "method": "POST", "url": "{{baseUrl}}/customers", "body": { "mode": "raw", "raw": "{\"customerName\":\"Acme Corp\",\"addressLine1\":\"123 Main St\",\"phoneNumber\":\"9876543210\",\"emailId\":\"acme@example.com\"}" } }
+      ]
+    },
+    {
+      "name": "Parts",
+      "item": [
+        { "name": "List Parts", "request": { "method": "GET", "url": "{{baseUrl}}/parts" } }
+      ]
+    },
+    {
+      "name": "Purchase Orders",
+      "item": [
+        { "name": "Next Order Number", "request": { "method": "GET", "url": "{{baseUrl}}/purchase-orders/next-order-number" } },
+        { "name": "Create PO", "request": { "method": "POST", "url": "{{baseUrl}}/purchase-orders", "body": { "mode": "raw", "raw": "{\"customerId\":1,\"orderedDate\":\"2024-02-22\",\"orderedItems\":[{\"partId\":1,\"quantity\":10,\"unitPrice\":100}]}" } },
+        { "name": "List POs", "request": { "method": "GET", "url": "{{baseUrl}}/purchase-orders" } },
+        { "name": "List POs by Status", "request": { "method": "GET", "url": "{{baseUrl}}/purchase-orders?status=PENDING" } }
+      ]
+    },
+    {
+      "name": "Export",
+      "item": [
+        { "name": "Export PDF", "request": { "method": "GET", "url": "{{baseUrl}}/export/pdf" } },
+        { "name": "Export Excel", "request": { "method": "GET", "url": "{{baseUrl}}/export/excel" } }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" }
+  ]
+}
